@@ -7,6 +7,43 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   // =========================================================================
+  // 0. Safe Local Storage Helpers
+  // =========================================================================
+  function readStoredJSON(key, fallbackValue, validator = null) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) {
+        return typeof fallbackValue === "object" && fallbackValue !== null
+          ? JSON.parse(JSON.stringify(fallbackValue))
+          : fallbackValue;
+      }
+
+      const parsed = JSON.parse(raw);
+
+      if (validator && !validator(parsed)) {
+        throw new Error(`Invalid stored structure for key: ${key}`);
+      }
+
+      return parsed;
+    } catch (error) {
+      console.warn(`Failed to read/parse localStorage key "${key}":`, error);
+      return typeof fallbackValue === "object" && fallbackValue !== null
+        ? JSON.parse(JSON.stringify(fallbackValue))
+        : fallbackValue;
+    }
+  }
+
+  function writeStoredJSON(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (error) {
+      console.error(`Failed to write localStorage key "${key}":`, error);
+      return false;
+    }
+  }
+
+  // =========================================================================
   // 1. Toast Notification Engine
   // =========================================================================
   const toastContainer = document.getElementById("toast-container");
@@ -54,7 +91,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const landingThemeIcon = landingThemeToggleBtn ? landingThemeToggleBtn.querySelector("i") : null;
   const drawerThemeToggleBtn = document.getElementById("drawer-theme-toggle");
   const drawerThemeIcon = drawerThemeToggleBtn ? drawerThemeToggleBtn.querySelector("i") : null;
-  const savedTheme = localStorage.getItem("pet_place_theme");
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("pet_place_theme");
+  } catch (e) {
+    console.warn("Unable to read theme from localStorage:", e);
+  }
 
   function applyTheme(theme) {
     if (theme === "dark") {
@@ -96,7 +138,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const isDark = document.body.classList.contains("dark-theme");
     const nextTheme = isDark ? "light" : "dark";
     applyTheme(nextTheme);
-    localStorage.setItem("pet_place_theme", nextTheme);
+    try {
+      localStorage.setItem("pet_place_theme", nextTheme);
+    } catch (e) {
+      console.warn("Unable to save theme to localStorage:", e);
+    }
     showToast("Theme Updated", `Switched to ${nextTheme} mode`, "info");
   }
 
@@ -225,7 +271,15 @@ document.addEventListener("DOMContentLoaded", () => {
     AUD: { symbol: "A$", rate: 1.52, label: "AUD (A$)", decimals: 2 },
   };
 
-  let currentCurrency = localStorage.getItem("pet_place_currency") || "USD";
+  let currentCurrency = "USD";
+  try {
+    const storedCurrency = localStorage.getItem("pet_place_currency");
+    if (storedCurrency && CURRENCY_CONFIG[storedCurrency]) {
+      currentCurrency = storedCurrency;
+    }
+  } catch (e) {
+    console.warn("Unable to read currency from localStorage:", e);
+  }
 
   function formatPrice(amountInUSD, showCode = false) {
     const cfg = CURRENCY_CONFIG[currentCurrency] || CURRENCY_CONFIG.USD;
@@ -261,7 +315,11 @@ document.addEventListener("DOMContentLoaded", () => {
     currencySelect.value = currentCurrency;
     currencySelect.addEventListener("change", (e) => {
       currentCurrency = e.target.value;
-      localStorage.setItem("pet_place_currency", currentCurrency);
+      try {
+        localStorage.setItem("pet_place_currency", currentCurrency);
+      } catch (err) {
+        console.warn("Unable to save currency to localStorage:", err);
+      }
       updateAllPricesOnPage();
       const cfg = CURRENCY_CONFIG[currentCurrency];
       showToast(
@@ -275,7 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================================================
   // 5. Shopping Cart & Wishlist System
   // =========================================================================
-  let cart = JSON.parse(localStorage.getItem("pet_place_cart")) || [
+  const DEFAULT_CART = [
     {
       id: "prod-2",
       name: "Ergonomic Comfort Harness",
@@ -285,7 +343,27 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   ];
 
-  let wishlist = JSON.parse(localStorage.getItem("pet_place_wishlist")) || [];
+  let cart = readStoredJSON(
+    "pet_place_cart",
+    DEFAULT_CART,
+    (data) =>
+      Array.isArray(data) &&
+      data.every(
+        (item) =>
+          item &&
+          typeof item === "object" &&
+          typeof item.id === "string" &&
+          typeof item.name === "string" &&
+          typeof item.price === "number" &&
+          typeof item.quantity === "number"
+      )
+  );
+
+  let wishlist = readStoredJSON(
+    "pet_place_wishlist",
+    [],
+    (data) => Array.isArray(data) && data.every((id) => typeof id === "string")
+  );
   let appliedDiscountRate = 0; // 0.1 for 10%
 
   const cartOverlay = document.getElementById("cart-overlay");
@@ -302,12 +380,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const cartTotalEl = document.getElementById("cart-total");
 
   function saveCart() {
-    localStorage.setItem("pet_place_cart", JSON.stringify(cart));
+    writeStoredJSON("pet_place_cart", cart);
     updateCartUI();
   }
 
   function saveWishlist() {
-    localStorage.setItem("pet_place_wishlist", JSON.stringify(wishlist));
+    writeStoredJSON("pet_place_wishlist", wishlist);
     updateWishlistUI();
   }
 
@@ -1847,14 +1925,16 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   function getTrackedOrders() {
-    try {
-      const stored = localStorage.getItem("pet_place_tracked_orders");
-      if (stored) {
-        return JSON.parse(stored);
-      }
-    } catch (e) { }
-    localStorage.setItem("pet_place_tracked_orders", JSON.stringify(DEFAULT_TRACKED_ORDERS));
-    return DEFAULT_TRACKED_ORDERS;
+    const orders = readStoredJSON(
+      "pet_place_tracked_orders",
+      null,
+      (data) => Array.isArray(data)
+    );
+    if (orders) {
+      return orders;
+    }
+    writeStoredJSON("pet_place_tracked_orders", DEFAULT_TRACKED_ORDERS);
+    return JSON.parse(JSON.stringify(DEFAULT_TRACKED_ORDERS));
   }
 
   function saveCustomerOrder(orderRecord) {
@@ -1865,7 +1945,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       list.unshift(orderRecord);
     }
-    localStorage.setItem("pet_place_tracked_orders", JSON.stringify(list));
+    writeStoredJSON("pet_place_tracked_orders", list);
   }
 
   function openOrderTracker(orderCode) {
@@ -2993,51 +3073,38 @@ document.addEventListener("DOMContentLoaded", () => {
   const PASSPORT_STORAGE_KEY = "pet_place_passport";
 
   function loadPetPassportData() {
-    try {
-      const savedData = localStorage.getItem(PASSPORT_STORAGE_KEY);
+    const savedPets = readStoredJSON(
+      PASSPORT_STORAGE_KEY,
+      null,
+      (data) => data && typeof data === "object" && !Array.isArray(data)
+    );
 
-      if (!savedData) {
-        return JSON.parse(JSON.stringify(DEFAULT_PET_DATA));
-      }
+    const pets = JSON.parse(JSON.stringify(DEFAULT_PET_DATA));
 
-      const savedPets = JSON.parse(savedData);
-
-      if (!savedPets || typeof savedPets !== "object" || Array.isArray(savedPets)) {
-        throw new Error("Invalid passport data format");
-      }
-
-      const pets = JSON.parse(JSON.stringify(DEFAULT_PET_DATA));
-
-      // Merge saved defaults and any newly registered pets
-      Object.keys(savedPets).forEach((petId) => {
-        const savedPet = savedPets[petId];
-
-        if (savedPet && typeof savedPet === "object" && !Array.isArray(savedPet)) {
-          pets[petId] = {
-            ...(pets[petId] || {}),
-            ...savedPet,
-            vaccines: Array.isArray(savedPet.vaccines)
-              ? savedPet.vaccines
-              : (pets[petId] ? pets[petId].vaccines : [])
-          };
-        }
-      });
-
+    if (!savedPets) {
       return pets;
-    } catch (error) {
-      console.warn("Unable to load saved pet passport data:", error);
-      return JSON.parse(JSON.stringify(DEFAULT_PET_DATA));
     }
+
+    // Merge saved defaults and any newly registered pets
+    Object.keys(savedPets).forEach((petId) => {
+      const savedPet = savedPets[petId];
+
+      if (savedPet && typeof savedPet === "object" && !Array.isArray(savedPet)) {
+        pets[petId] = {
+          ...(pets[petId] || {}),
+          ...savedPet,
+          vaccines: Array.isArray(savedPet.vaccines)
+            ? savedPet.vaccines
+            : (pets[petId] ? pets[petId].vaccines : [])
+        };
+      }
+    });
+
+    return pets;
   }
 
   function savePetPassportData() {
-    try {
-      localStorage.setItem(PASSPORT_STORAGE_KEY, JSON.stringify(PET_DATA));
-      return true;
-    } catch (error) {
-      console.error("Unable to save pet passport data:", error);
-      return false;
-    }
+    return writeStoredJSON(PASSPORT_STORAGE_KEY, PET_DATA);
   }
 
   let PET_DATA = loadPetPassportData();
@@ -3375,7 +3442,11 @@ document.addEventListener("DOMContentLoaded", () => {
     { id: "med-3", name: "Probiotic Digestive Paste", category: "Supplement", time: "07:30 PM", dosage: "3 ml Paste", withFood: "Give with dinner", taken: false, takenTime: null },
   ];
 
-  let petMeds = JSON.parse(localStorage.getItem("pet_place_meds")) || DEFAULT_MEDS;
+  let petMeds = readStoredJSON(
+    "pet_place_meds",
+    DEFAULT_MEDS,
+    (data) => Array.isArray(data)
+  );
   const medScheduleList = document.getElementById("med-schedule-list");
   const medProgressFill = document.getElementById("med-progress-fill");
   const medProgressText = document.getElementById("med-progress-text");
@@ -3404,9 +3475,9 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <div>
           ${m.taken
-            ? `<span class="dose-action-btn completed"><i class="ri-check-line"></i> Dose Taken</span>`
-            : `<button type="button" class="dose-action-btn pending btn-mark-med-taken" data-med-id="${m.id}"><i class="ri-checkbox-circle-line"></i> Mark Taken</button>`
-          }
+        ? `<span class="dose-action-btn completed"><i class="ri-check-line"></i> Dose Taken</span>`
+        : `<button type="button" class="dose-action-btn pending btn-mark-med-taken" data-med-id="${m.id}"><i class="ri-checkbox-circle-line"></i> Mark Taken</button>`
+      }
         </div>
       </div>
     `).join("");
@@ -3420,7 +3491,7 @@ document.addEventListener("DOMContentLoaded", () => {
           found.taken = true;
           const now = new Date();
           found.takenTime = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          localStorage.setItem("pet_place_meds", JSON.stringify(petMeds));
+          writeStoredJSON("pet_place_meds", petMeds);
           renderMedSchedule();
           showToast("Dose Completed! 🐾", `Great job giving ${found.name} on time!`, "success");
         }
@@ -3457,7 +3528,7 @@ document.addEventListener("DOMContentLoaded", () => {
         takenTime: null
       });
 
-      localStorage.setItem("pet_place_meds", JSON.stringify(petMeds));
+      writeStoredJSON("pet_place_meds", petMeds);
       renderMedSchedule();
       medAddForm.reset();
       if (medAddModal) medAddModal.classList.remove("open");
