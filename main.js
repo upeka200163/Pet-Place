@@ -3692,6 +3692,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; [cartOverlay, quickViewModal, bookingModal, checkoutModal, orderTrackerModal, passportEditModal, passportRegisterModal, medAddModal, lfReportModal, flyerModal].forEach((el) => { if (el && el.classList.contains("open")) el.classList.remove("open"); }); if (pawbotWindow && pawbotWindow.classList.contains("open")) closePawBot(); if (televetModal && televetModal.classList.contains("open")) endTeleVetCall(); });
 
+  // =========================================================================
+  // 23. Footer Buttons & Legal Links Handlers
+  // =========================================================================
+  const footerErCallBtn = document.getElementById("footer-er-call-btn");
+  if (footerErCallBtn) {
+    footerErCallBtn.addEventListener("click", () => {
+      showToast(
+        "24/7 Emergency Hotline 🚨",
+        "Dialing +94 70 876 5432 — Our trauma team is standing by.",
+        "info"
+      );
+    });
+  }
+
+  // Handle Footer Legal Links (Privacy Policy, Terms, Refund Policy, etc.)
+  document.querySelectorAll(".footer__legal-links a").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const href = link.getAttribute("href");
+      if (!href || href === "#") {
+        e.preventDefault();
+        const policyTitle = link.textContent.trim();
+        showToast(
+          policyTitle,
+          `Pet Place ${policyTitle} — Verified veterinary clinic & store policy (2026).`,
+          "info"
+        );
+      }
+    });
+  });
+
   // Initial price sync on page ready
   updateAllPricesOnPage();
 
