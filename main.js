@@ -2380,7 +2380,7 @@ document.addEventListener("DOMContentLoaded", () => {
       text.includes("where is my")
     ) {
       // Check if user provided an order code like ORD-XXXX-XX
-      const match = rawText.match(/ORD-d{4}-d{2}/i);
+      const match = rawText.match(/ORD-\d{4}-\d{2}/i);
       const codeParam = match ? match[0].toUpperCase() : "ORD-9824-77";
 
       return `
@@ -3673,6 +3673,8 @@ document.addEventListener("DOMContentLoaded", () => {
       showToast("PawAlert Broadcasted ðŸ“¢", `Alert for ${name} has been shared across our community bulletin.`, "success");
     });
   }
+
+  document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; [cartOverlay, quickViewModal, bookingModal, checkoutModal, orderTrackerModal, passportEditModal, passportRegisterModal, medAddModal, lfReportModal, flyerModal].forEach((el) => { if (el && el.classList.contains("open")) el.classList.remove("open"); }); if (pawbotWindow && pawbotWindow.classList.contains("open")) closePawBot(); if (televetModal && televetModal.classList.contains("open")) endTeleVetCall(); });
 
   // Initial price sync on page ready
   updateAllPricesOnPage();
