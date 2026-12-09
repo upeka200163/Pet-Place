@@ -222,12 +222,6 @@ Distributed under the **MIT License**. See the `LICENSE` file for details.
 
 ---
 
-## 👤 Author
-
-**Upeka Mahanama**
-Software Engineering undergraduate, NSBM Green University · Sri Lanka
-
-[![GitHub](https://img.shields.io/badge/GitHub-upeka200163-181717?style=flat-square&logo=github)](https://github.com/upeka200163)
 
 <div align="center">
 
