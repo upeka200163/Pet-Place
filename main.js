@@ -1,5 +1,5 @@
-/**
- * Pet Place — Modern Interactive Frontend Application Script
+﻿/**
+ * Pet Place â€” Modern Interactive Frontend Application Script
  * Features: Dark/Light Mode, Slide-out Shopping Cart, Checkout Modal,
  * Multi-Step Vet Appointment Wizard, Product Search & Category Filtering,
  * Pet Health & Calorie Calculator, FAQ Accordion, Wishlist, Toast Notifications
@@ -61,8 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     toast.innerHTML = `
       <i class="toast-icon ${iconClass}"></i>
       <div class="toast__content">
-        <h5>${title}</h5>
-        <p>${message}</p>
+        <h5>${escapeHtml(title)}</h5>`r`n        <p>${escapeHtml(message)}</p>
       </div>
     `;
 
@@ -167,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
     copyPromoTopBtn.addEventListener("click", () => {
       if (navigator.clipboard) {
         navigator.clipboard.writeText("PET10").then(() => {
-          showToast("Coupon Copied! 🎉", "Promo code PET10 copied to clipboard. Enjoy 10% off!", "success");
+          showToast("Coupon Copied! ðŸŽ‰", "Promo code PET10 copied to clipboard. Enjoy 10% off!", "success");
         }).catch(() => {
           showToast("Coupon Code", "Use promo code PET10 at checkout for 10% off!", "info");
         });
@@ -265,8 +264,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================================================
   const CURRENCY_CONFIG = {
     USD: { symbol: "$", rate: 1.0, label: "USD ($)", decimals: 2 },
-    EUR: { symbol: "€", rate: 0.92, label: "EUR (€)", decimals: 2 },
-    GBP: { symbol: "£", rate: 0.78, label: "GBP (£)", decimals: 2 },
+    EUR: { symbol: "â‚¬", rate: 0.92, label: "EUR (â‚¬)", decimals: 2 },
+    GBP: { symbol: "Â£", rate: 0.78, label: "GBP (Â£)", decimals: 2 },
     LKR: { symbol: "Rs. ", rate: 305.0, label: "LKR (Rs.)", decimals: 0 },
     AUD: { symbol: "A$", rate: 1.52, label: "AUD (A$)", decimals: 2 },
   };
@@ -1040,11 +1039,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (resTip) {
         if (species === "cat") {
-          resTip.innerHTML = `💡 <em>Feline Advice: Cats thrive on high-protein wet food to maintain kidney hydration. Target ~${Math.round(
+          resTip.innerHTML = `ðŸ’¡ <em>Feline Advice: Cats thrive on high-protein wet food to maintain kidney hydration. Target ~${Math.round(
             dailyCalories * 0.5
           )} kcal from moisture-rich wet meals!</em>`;
         } else {
-          resTip.innerHTML = `💡 <em>Canine Advice: Split ~${dailyCalories} kcal into two daily meals. Supplement with Omega-3s for shiny coat & healthy joints!</em>`;
+          resTip.innerHTML = `ðŸ’¡ <em>Canine Advice: Split ~${dailyCalories} kcal into two daily meals. Supplement with Omega-3s for shiny coat & healthy joints!</em>`;
         }
       }
 
@@ -1158,7 +1157,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cart = [];
       saveCart();
 
-      showToast("Order Placed! 🐾", `Order reference ${randomOrderId} confirmed.`, "success");
+      showToast("Order Placed! ðŸ¾", `Order reference ${randomOrderId} confirmed.`, "success");
 
       // Bind Track Placed Order button
       const trackPlacedBtn = document.getElementById("track-placed-order-btn");
@@ -1189,7 +1188,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const email = newsletterEmail.value.trim();
       if (email) {
         showToast(
-          "Subscribed! 🎉",
+          "Subscribed! ðŸŽ‰",
           "Thank you for joining our VIP Pet Club. Use promo code PET10 for 10% off!",
           "success"
         );
@@ -1656,10 +1655,10 @@ document.addEventListener("DOMContentLoaded", () => {
       let badgeLabel = "Mild / Low Risk";
       if (item.level === 1) {
         badgeClass = "risk-level-1";
-        badgeLabel = "🚨 Emergency";
+        badgeLabel = "ðŸš¨ Emergency";
       } else if (item.level === 2) {
         badgeClass = "risk-level-2";
-        badgeLabel = "⚠️ Urgent Visit";
+        badgeLabel = "âš ï¸ Urgent Visit";
       }
 
       return `
@@ -1736,7 +1735,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       let levelClass = "triage-level-mild";
       let iconClass = "ri-checkbox-circle-fill";
-      let headerTitle = "Mild Condition — Safe for Home Monitoring";
+      let headerTitle = "Mild Condition â€” Safe for Home Monitoring";
       let headerSubtitle = "Symptoms appear non-critical at this time. Follow home care advice below and observe closely.";
       let levelToast = "Mild / Safe for Home Monitoring";
       let toastType = "success";
@@ -1744,14 +1743,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (effectiveLevel === 1) {
         levelClass = "triage-level-critical";
         iconClass = "ri-alarm-warning-fill";
-        headerTitle = "🚨 CRITICAL EMERGENCY — SEEK IMMEDIATE VET CARE";
+        headerTitle = "ðŸš¨ CRITICAL EMERGENCY â€” SEEK IMMEDIATE VET CARE";
         headerSubtitle = "This is a potentially life-threatening emergency. Immediate clinical intervention is required. Do not wait.";
         levelToast = "CRITICAL EMERGENCY ALERT";
         toastType = "error";
       } else if (effectiveLevel === 2) {
         levelClass = "triage-level-urgent";
         iconClass = "ri-error-warning-fill";
-        headerTitle = "⚠️ URGENT CLINICAL ATTENTION RECOMMENDED";
+        headerTitle = "âš ï¸ URGENT CLINICAL ATTENTION RECOMMENDED";
         headerSubtitle = "Your pet requires prompt veterinary evaluation within the next 12 to 24 hours to prevent complications.";
         levelToast = "Urgent Clinic Visit Recommended";
         toastType = "info";
@@ -1813,7 +1812,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <strong>Veterinary Triage Assessment:</strong>
               ${symptom.guidance}
               <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">
-                <em>Patient context: ${triageState.species === "dog" ? "Canine (Dog)" : "Feline (Cat)"} • Reported duration: ${durationText}</em>
+                <em>Patient context: ${triageState.species === "dog" ? "Canine (Dog)" : "Feline (Cat)"} â€¢ Reported duration: ${durationText}</em>
               </div>
             </div>
 
@@ -1882,9 +1881,9 @@ document.addEventListener("DOMContentLoaded", () => {
       address: "No. 124 Flower Road, Colombo 07",
       status: 3, // In Transit
       placedTime: "Today, 09:30 AM",
-      carrier: "PetPlace Express Fleet — Van #04",
+      carrier: "PetPlace Express Fleet â€” Van #04",
       driver: "Kasun Perera (+94 77 123 4567)",
-      eta: "Today, 3:30 PM – 4:15 PM",
+      eta: "Today, 3:30 PM â€“ 4:15 PM",
       note: "Driver is approximately 3.2 km away. Out for priority doorstep delivery.",
       items: [
         { name: "Ergonomic Comfort Harness", price: 49.00, quantity: 1 },
@@ -1900,7 +1899,7 @@ document.addEventListener("DOMContentLoaded", () => {
       placedTime: "Today, 11:15 AM",
       carrier: "PetPlace Express Logistics",
       driver: "Assigned upon dispatch",
-      eta: "Tomorrow morning (09:00 AM – 12:00 PM)",
+      eta: "Tomorrow morning (09:00 AM â€“ 12:00 PM)",
       note: "Sterile packaging completed by Veterinary Pharmacist. Awaiting carrier pickup.",
       items: [
         { name: "Dental Care Ultrasonic Kit", price: 79.00, quantity: 1 }
@@ -1987,7 +1986,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const s = order.status; // 1, 2, 3, or 4
     const progressWidth = s === 1 ? "15%" : s === 2 ? "45%" : s === 3 ? "75%" : "100%";
-    const statusBadgeText = s === 4 ? "Delivered ✓" : s === 3 ? "In Transit 🚚" : s === 2 ? "Packed 📦" : "Confirmed ✓";
+    const statusBadgeText = s === 4 ? "Delivered âœ“" : s === 3 ? "In Transit ðŸšš" : s === 2 ? "Packed ðŸ“¦" : "Confirmed âœ“";
     const statusBadgeClass = s === 4 ? "delivered" : s === 3 ? "transit" : "confirmed";
 
     let itemsHtml = "";
@@ -2011,14 +2010,14 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="tracking-result-header">
           <div>
             <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Order Reference</div>
-            <h4 style="font-size: 1.35rem; color: var(--primary-accent); font-weight: 800; margin: 0.15rem 0 0 0;">${order.id}</h4>
+            <h4 style="font-size: 1.35rem; color: var(--primary-accent); font-weight: 800; margin: 0.15rem 0 0 0;">${escapeHtml(order.id)}</h4>
           </div>
           <div style="text-align: right;">
             <span class="tracking-order-badge ${statusBadgeClass}">
               <span class="online-indicator" style="background-color: currentColor;"></span>
               ${statusBadgeText}
             </span>
-            <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.35rem;">Placed: ${order.placedTime}</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.35rem;">Placed: ${escapeHtml(order.placedTime)}</div>
           </div>
         </div>
 
@@ -2067,10 +2066,10 @@ document.addEventListener("DOMContentLoaded", () => {
         <div style="background: rgba(112, 88, 230, 0.08); border-left: 4px solid var(--primary-accent); border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 1.2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
           <div style="display: flex; align-items: center; gap: 0.6rem;">
             <i class="ri-information-fill" style="color: var(--primary-accent); font-size: 1.25rem;"></i>
-            <span style="font-size: 0.88rem; color: var(--text-dark); font-weight: 600;">${order.note}</span>
+            <span style="font-size: 0.88rem; color: var(--text-dark); font-weight: 600;">${escapeHtml(order.note)}</span>
           </div>
           <span style="font-size: 0.82rem; font-weight: 700; color: var(--primary-accent);">
-            ETA: ${order.eta}
+            ETA: ${escapeHtml(order.eta)}
           </span>
         </div>
 
@@ -2078,17 +2077,16 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="tracking-details-grid">
           <div class="tracking-detail-box">
             <h5><i class="ri-e-bike-2-line"></i> Carrier & Driver</h5>
-            <p>${order.carrier}</p>
+            <p>${escapeHtml(order.carrier)}</p>
             <p style="font-size: 0.82rem; color: var(--text-muted); font-weight: 500; margin-top: 0.25rem;">
-              Driver: ${order.driver}
+              Driver: ${escapeHtml(order.driver)}
             </p>
           </div>
 
           <div class="tracking-detail-box">
             <h5><i class="ri-map-pin-user-line"></i> Destination</h5>
-            <p>${order.customer}</p>
-            <p style="font-size: 0.82rem; color: var(--text-muted); font-weight: 500; margin-top: 0.25rem;">
-              ${order.address}
+            <p>${escapeHtml(order.customer)}</p>
+            <p style="font-size: 0.82rem; color: var(--text-muted); font-weight: 500; margin-top: 0.25rem;">`r`n              ${escapeHtml(order.address)}
             </p>
           </div>
         </div>
@@ -2180,7 +2178,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =========================================================================
-  // 18. PawBot — Interactive Live Chat Assistant
+  // 18. PawBot â€” Interactive Live Chat Assistant
   // =========================================================================
   const pawbotTrigger = document.getElementById("pawbot-trigger");
   const pawbotWindow = document.getElementById("pawbot-window");
@@ -2308,7 +2306,7 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.addEventListener("click", () => {
         const code = btn.getAttribute("data-code") || "PET10";
         navigator.clipboard.writeText(code).then(() => {
-          showToast("Coupon Copied! 🎉", `Code '${code}' copied to clipboard. Apply it at checkout!`, "success");
+          showToast("Coupon Copied! ðŸŽ‰", `Code '${code}' copied to clipboard. Apply it at checkout!`, "success");
         }).catch(() => {
           showToast("Coupon Code", `Use code: ${code} at checkout for your discount!`, "info");
         });
@@ -2336,7 +2334,7 @@ document.addEventListener("DOMContentLoaded", () => {
       text.includes("dying")
     ) {
       return `
-        <p>🚨 <strong style="color: #e11d48;">VETERINARY EMERGENCY ALERT:</strong> If your pet is unresponsive, choking, or in acute pain, please call our 24/7 ICU Trauma Unit immediately.</p>
+        <p>ðŸš¨ <strong style="color: #e11d48;">VETERINARY EMERGENCY ALERT:</strong> If your pet is unresponsive, choking, or in acute pain, please call our 24/7 ICU Trauma Unit immediately.</p>
         <p>Our trauma doctors and oxygen chambers are staffed round the clock at No. 25 Galle Road, Colombo 03.</p>
         <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem;">
           <a href="tel:+94708765432" class="pawbot-cta-btn" style="background: #e11d48;">
@@ -2361,7 +2359,7 @@ document.addEventListener("DOMContentLoaded", () => {
       text.includes("checkup")
     ) {
       return `
-        <p>📅 I can help you secure an appointment with our specialist veterinary staff! We offer consultations for General OPD, Dental Surgery, Orthopedics, and Cardiac screenings.</p>
+        <p>ðŸ“… I can help you secure an appointment with our specialist veterinary staff! We offer consultations for General OPD, Dental Surgery, Orthopedics, and Cardiac screenings.</p>
         <p>Would you like to reserve a consultation slot right now?</p>
         <button type="button" class="pawbot-cta-btn pawbot-action-book" data-service="Routine Checkup & Diagnostics">
           <i class="ri-calendar-check-line"></i> Open Appointment Booking Form
@@ -2384,8 +2382,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const codeParam = match ? match[0].toUpperCase() : "ORD-9824-77";
 
       return `
-        <p>📦 You can monitor your orders and pharmacy deliveries with our live GPS-integrated tracker!</p>
-        <p>• <strong>Colombo & Suburbs:</strong> Express Same-Day Delivery<br>• <strong>Islandwide Sri Lanka:</strong> 1–2 Business Days</p>
+        <p>ðŸ“¦ You can monitor your orders and pharmacy deliveries with our live GPS-integrated tracker!</p>
+        <p>â€¢ <strong>Colombo & Suburbs:</strong> Express Same-Day Delivery<br>â€¢ <strong>Islandwide Sri Lanka:</strong> 1â€“2 Business Days</p>
         <button type="button" class="pawbot-cta-btn pawbot-action-track" data-code="${codeParam}">
           <i class="ri-truck-line"></i> Track Order Live (${codeParam})
         </button>
@@ -2403,9 +2401,9 @@ document.addEventListener("DOMContentLoaded", () => {
       text.includes("cheap")
     ) {
       return `
-        <p>🏷️ Here are today's active Pet Place promo codes:</p>
-        <p>• <strong>PET10:</strong> 10% OFF all nutrition, accessories & pharmacy products.<br>
-           • <strong>FREESHIP:</strong> Free express delivery on orders over $50.</p>
+        <p>ðŸ·ï¸ Here are today's active Pet Place promo codes:</p>
+        <p>â€¢ <strong>PET10:</strong> 10% OFF all nutrition, accessories & pharmacy products.<br>
+           â€¢ <strong>FREESHIP:</strong> Free express delivery on orders over $50.</p>
         <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem;">
           <button type="button" class="pawbot-cta-btn pawbot-action-copy-code" data-code="PET10">
             <i class="ri-file-copy-line"></i> Copy 'PET10' Code
@@ -2429,10 +2427,10 @@ document.addEventListener("DOMContentLoaded", () => {
       text.includes("direction")
     ) {
       return `
-        <p>📍 <strong>Pet Place Veterinary Hospital</strong></p>
+        <p>ðŸ“ <strong>Pet Place Veterinary Hospital</strong></p>
         <p><strong>Address:</strong> No. 25, Galle Road, Colombo 03, Sri Lanka.<br>
            <strong>24/7 Emergency & ICU:</strong> Always Open (Day & Night)<br>
-           <strong>Outpatient Clinic & Pharmacy:</strong> 8:00 AM – 9:00 PM daily</p>
+           <strong>Outpatient Clinic & Pharmacy:</strong> 8:00 AM â€“ 9:00 PM daily</p>
         <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem;">
           <a href="https://maps.google.com" target="_blank" rel="noreferrer" class="pawbot-cta-btn">
             <i class="ri-map-pin-2-fill"></i> Get Google Map Directions
@@ -2455,10 +2453,10 @@ document.addEventListener("DOMContentLoaded", () => {
       text.includes("microchip")
     ) {
       return `
-        <p>💉 We offer comprehensive immunization & parasite control:</p>
-        <p>• <strong>Dogs:</strong> DHPP Core 5-in-1, Rabies & Leptospirosis.<br>
-           • <strong>Cats:</strong> Feline FVRCP & Rabies.<br>
-           • <strong>Microchipping:</strong> ISO 11784 standard lifetime RFID chip.</p>
+        <p>ðŸ’‰ We offer comprehensive immunization & parasite control:</p>
+        <p>â€¢ <strong>Dogs:</strong> DHPP Core 5-in-1, Rabies & Leptospirosis.<br>
+           â€¢ <strong>Cats:</strong> Feline FVRCP & Rabies.<br>
+           â€¢ <strong>Microchipping:</strong> ISO 11784 standard lifetime RFID chip.</p>
         <button type="button" class="pawbot-cta-btn pawbot-action-book" data-service="Core Vaccines & Microchip">
           <i class="ri-shield-check-line"></i> Book Vaccination & Microchip
         </button>
@@ -2475,10 +2473,10 @@ document.addEventListener("DOMContentLoaded", () => {
       text.includes("wash")
     ) {
       return `
-        <p>✨ Our Luxury Pet Spa provides gentle, stress-free grooming:</p>
-        <p>• Medicated herbal flea & tick bath<br>
-           • Breed-specific scissor styling & coat de-shedding<br>
-           • Ultrasonic dental polish & ear sanitization</p>
+        <p>âœ¨ Our Luxury Pet Spa provides gentle, stress-free grooming:</p>
+        <p>â€¢ Medicated herbal flea & tick bath<br>
+           â€¢ Breed-specific scissor styling & coat de-shedding<br>
+           â€¢ Ultrasonic dental polish & ear sanitization</p>
         <button type="button" class="pawbot-cta-btn pawbot-action-book" data-service="Luxury Boarding & Spa">
           <i class="ri-sparkling-fill"></i> Book Grooming Spa Slot
         </button>
@@ -2495,7 +2493,7 @@ document.addEventListener("DOMContentLoaded", () => {
       text.includes("weight")
     ) {
       return `
-        <p>🥩 Proper nutrition is the foundation of longevity! In our pet store, we stock veterinary-approved grain-free kibble, digestive probiotic toppers, and sensitive-skin salmon oil.</p>
+        <p>ðŸ¥© Proper nutrition is the foundation of longevity! In our pet store, we stock veterinary-approved grain-free kibble, digestive probiotic toppers, and sensitive-skin salmon oil.</p>
         <p>You can also compute your pet's precise daily kcal requirements using our Health Calculator!</p>
         <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem;">
           <button type="button" class="pawbot-cta-btn pawbot-action-store">
@@ -2518,7 +2516,7 @@ document.addEventListener("DOMContentLoaded", () => {
       text.includes("call doctor")
     ) {
       return `
-        <p>📹 <strong>PetPlace TeleVet 24/7 Live Video Care:</strong></p>
+        <p>ðŸ“¹ <strong>PetPlace TeleVet 24/7 Live Video Care:</strong></p>
         <p>You can connect directly with our licensed veterinarians from home for non-emergency triage, skin consultations, behavioral guidance, and digital e-prescriptions!</p>
         <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem;">
           <a href="#televet-section" class="pawbot-cta-btn" onclick="document.getElementById('pawbot-window').classList.remove('open')">
@@ -2537,7 +2535,7 @@ document.addEventListener("DOMContentLoaded", () => {
       text.includes("travel")
     ) {
       return `
-        <p>📋 <strong>Digital Pet Passport & Health Vault:</strong></p>
+        <p>ðŸ“‹ <strong>Digital Pet Passport & Health Vault:</strong></p>
         <p>Manage your companion's verified ISO microchip registration, vaccination boosters, weight velocity, and IATA travel clearances from any device.</p>
         <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem;">
           <a href="#passport" class="pawbot-cta-btn" onclick="document.getElementById('pawbot-window').classList.remove('open')">
@@ -2557,7 +2555,7 @@ document.addEventListener("DOMContentLoaded", () => {
       text.includes("rx")
     ) {
       return `
-        <p>💊 <strong>PetRx Daily Medication & Prevention Tracker:</strong></p>
+        <p>ðŸ’Š <strong>PetRx Daily Medication & Prevention Tracker:</strong></p>
         <p>Track doses, maintain your adherence streak, and never miss daily heartworm or allergy medications.</p>
         <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem;">
           <a href="#med-tracker" class="pawbot-cta-btn" onclick="document.getElementById('pawbot-window').classList.remove('open')">
@@ -2577,7 +2575,7 @@ document.addEventListener("DOMContentLoaded", () => {
       text.includes("poster")
     ) {
       return `
-        <p>🚨 <strong>PawAlert Community Pet Finder:</strong></p>
+        <p>ðŸš¨ <strong>PawAlert Community Pet Finder:</strong></p>
         <p>Every second counts! You can search active community sightings or generate an instant high-visibility printable missing pet poster with a reward QR code.</p>
         <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem;">
           <a href="#lost-found" class="pawbot-cta-btn" onclick="document.getElementById('pawbot-window').classList.remove('open')">
@@ -2599,8 +2597,8 @@ document.addEventListener("DOMContentLoaded", () => {
       text.includes("pay")
     ) {
       return `
-        <p>💱 We support multiple global and local currencies:</p>
-        <p>• <strong>USD ($), EUR (€), GBP (£), LKR (Rs.), AUD (A$)</strong><br>
+        <p>ðŸ’± We support multiple global and local currencies:</p>
+        <p>â€¢ <strong>USD ($), EUR (â‚¬), GBP (Â£), LKR (Rs.), AUD (A$)</strong><br>
            You can switch currencies instantly using the dropdown located in the navigation header bar!</p>
         <p>We accept Visa, MasterCard, American Express, Apple Pay, and Cash on Delivery islandwide.</p>
       `;
@@ -2616,24 +2614,24 @@ document.addEventListener("DOMContentLoaded", () => {
       text.includes("pawbot")
     ) {
       return `
-        <p>Hello there, pet lover! 🐾 I'm <strong>PawBot</strong>, ready to assist you. What can I do for you and your furry friend right now?</p>
+        <p>Hello there, pet lover! ðŸ¾ I'm <strong>PawBot</strong>, ready to assist you. What can I do for you and your furry friend right now?</p>
         <p>Feel free to choose a quick topic below or type any question!</p>
         <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.4rem;">
-          <button type="button" class="pawbot-cta-btn pawbot-action-book">📅 Book a Visit</button>
-          <button type="button" class="pawbot-cta-btn pawbot-action-track">📦 Track an Order</button>
-          <button type="button" class="pawbot-cta-btn pawbot-action-triage">🚨 Check Symptoms</button>
+          <button type="button" class="pawbot-cta-btn pawbot-action-book">ðŸ“… Book a Visit</button>
+          <button type="button" class="pawbot-cta-btn pawbot-action-track">ðŸ“¦ Track an Order</button>
+          <button type="button" class="pawbot-cta-btn pawbot-action-triage">ðŸš¨ Check Symptoms</button>
         </div>
       `;
     }
 
     // Fallback
     return `
-      <p>Thanks for reaching out! 🐾 I can assist you with <strong>veterinary emergency triage</strong>, <strong>doctor appointments</strong>, <strong>order tracking</strong>, <strong>store discounts (PET10)</strong>, and <strong>clinic hours</strong>.</p>
+      <p>Thanks for reaching out! ðŸ¾ I can assist you with <strong>veterinary emergency triage</strong>, <strong>doctor appointments</strong>, <strong>order tracking</strong>, <strong>store discounts (PET10)</strong>, and <strong>clinic hours</strong>.</p>
       <p>Which one would you like to explore?</p>
       <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.4rem;">
-        <button type="button" class="pawbot-cta-btn pawbot-action-book">📅 Book Visit</button>
-        <button type="button" class="pawbot-cta-btn pawbot-action-track">📦 Track Order</button>
-        <button type="button" class="pawbot-cta-btn pawbot-action-triage">🚨 Symptom Check</button>
+        <button type="button" class="pawbot-cta-btn pawbot-action-book">ðŸ“… Book Visit</button>
+        <button type="button" class="pawbot-cta-btn pawbot-action-track">ðŸ“¦ Track Order</button>
+        <button type="button" class="pawbot-cta-btn pawbot-action-triage">ðŸš¨ Symptom Check</button>
       </div>
     `;
   }
@@ -2706,7 +2704,7 @@ document.addEventListener("DOMContentLoaded", () => {
       pawbotMessages.innerHTML = `
         <div class="pawbot-msg bot-msg">
           <div class="pawbot-bubble">
-            <p>Woof & Purr! 🐾 I'm <strong>PawBot</strong>, your Pet Place virtual care assistant. How can I help you and your pet today? Ask me about our veterinary doctors, emergency triage, store products, or booking an appointment!</p>
+            <p>Woof & Purr! ðŸ¾ I'm <strong>PawBot</strong>, your Pet Place virtual care assistant. How can I help you and your pet today? Ask me about our veterinary doctors, emergency triage, store products, or booking an appointment!</p>
           </div>
           <span class="pawbot-time">Just now</span>
         </div>
@@ -2775,7 +2773,7 @@ document.addEventListener("DOMContentLoaded", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      showToast("Welcome to Pet Place! 🐾", "Explore our full hospital, interactive tools, and store.", "success");
+      showToast("Welcome to Pet Place! ðŸ¾", "Explore our full hospital, interactive tools, and store.", "success");
     }, 380);
   }
 
@@ -2932,7 +2930,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }, 1000);
 
-    showToast("Virtual Consultation Connected 🟢", `You are now in a live session with ${selectedDoctor}.`, "success");
+    showToast("Virtual Consultation Connected ðŸŸ¢", `You are now in a live session with ${selectedDoctor}.`, "success");
   }
 
   function endTeleVetCall() {
@@ -3014,7 +3012,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <p>2. <strong>Soothing Hydrocortisone Topical Spray:</strong> Apply 2 sprays to affected skin twice daily.</p>
             </div>
             <div style="font-size: 0.78rem; color: var(--text-muted); border-top: 1px dashed var(--border-color); padding-top: 0.5rem;">
-              Digital Signature: <em>${selectedDoctor} — License #VET-LK-89412</em> • Dispense at Pet Place Central Pharmacy.
+              Digital Signature: <em>${selectedDoctor} â€” License #VET-LK-89412</em> â€¢ Dispense at Pet Place Central Pharmacy.
             </div>
           </div>
         `;
@@ -3038,17 +3036,17 @@ document.addEventListener("DOMContentLoaded", () => {
       species: "Canine",
       breed: "Golden Retriever",
       age: "March 14, 2023 (3 Years)",
-      weight: "28.5 kg • Honey Gold",
+      weight: "28.5 kg â€¢ Honey Gold",
       weightKg: 28.5,
       gender: "Male (Neutered)",
       microchip: "ISO 941-0000-2819-4821",
       allergy: "Chicken Protein, Pollen",
-      avatar: "🐕",
+      avatar: "ðŸ•",
       vaccines: [
-        { name: "Rabies 3-Year", batch: "Batch #RB-2024-91", given: "Jan 15, 2024", due: "Jan 15, 2027", status: "green", statusText: "Valid ✓" },
-        { name: "DHPP Core 5-in-1", batch: "Distemper & Parvo", given: "May 10, 2024", due: "May 10, 2025", status: "green", statusText: "Valid ✓" },
-        { name: "Bordetella Oral", batch: "Kennel Cough Prevention", given: "Oct 05, 2024", due: "Oct 05, 2025", status: "green", statusText: "Valid ✓" },
-        { name: "NexGard Spectra", batch: "Flea, Tick & Heartworm", given: "Last Month", due: "In 7 Days", status: "orange", statusText: "Due Soon ⏳" },
+        { name: "Rabies 3-Year", batch: "Batch #RB-2024-91", given: "Jan 15, 2024", due: "Jan 15, 2027", status: "green", statusText: "Valid âœ“" },
+        { name: "DHPP Core 5-in-1", batch: "Distemper & Parvo", given: "May 10, 2024", due: "May 10, 2025", status: "green", statusText: "Valid âœ“" },
+        { name: "Bordetella Oral", batch: "Kennel Cough Prevention", given: "Oct 05, 2024", due: "Oct 05, 2025", status: "green", statusText: "Valid âœ“" },
+        { name: "NexGard Spectra", batch: "Flea, Tick & Heartworm", given: "Last Month", due: "In 7 Days", status: "orange", statusText: "Due Soon â³" },
       ]
     },
     "pet-luna": {
@@ -3056,16 +3054,16 @@ document.addEventListener("DOMContentLoaded", () => {
       species: "Feline",
       breed: "Siamese Cat",
       age: "July 20, 2024 (2 Years)",
-      weight: "4.2 kg • Seal Point",
+      weight: "4.2 kg â€¢ Seal Point",
       weightKg: 4.2,
       gender: "Female (Spayed)",
       microchip: "ISO 941-0000-7712-3401",
       allergy: "Beef Byproducts",
-      avatar: "🐈",
+      avatar: "ðŸˆ",
       vaccines: [
-        { name: "Feline FVRCP Core", batch: "Rhinotracheitis & Calici", given: "Feb 01, 2024", due: "Feb 01, 2025", status: "green", statusText: "Valid ✓" },
-        { name: "Feline Rabies", batch: "Batch #FR-2024-02", given: "Feb 01, 2024", due: "Feb 01, 2027", status: "green", statusText: "Valid ✓" },
-        { name: "Revolution Plus", batch: "Flea & Heartworm Drops", given: "2 Weeks Ago", due: "In 16 Days", status: "green", statusText: "Valid ✓" },
+        { name: "Feline FVRCP Core", batch: "Rhinotracheitis & Calici", given: "Feb 01, 2024", due: "Feb 01, 2025", status: "green", statusText: "Valid âœ“" },
+        { name: "Feline Rabies", batch: "Batch #FR-2024-02", given: "Feb 01, 2024", due: "Feb 01, 2027", status: "green", statusText: "Valid âœ“" },
+        { name: "Revolution Plus", batch: "Flea & Heartworm Drops", given: "2 Weeks Ago", due: "In 16 Days", status: "green", statusText: "Valid âœ“" },
       ]
     }
   };
@@ -3134,7 +3132,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const isActive = petId === activePetId;
       html += `
         <button type="button" class="pet-select-chip ${isActive ? 'active' : ''}" data-pet-id="${petId}">
-          <span class="chip-avatar">${pet.avatar || '🐾'}</span>
+          <span class="chip-avatar">${pet.avatar || 'ðŸ¾'}</span>
           <div>
             <strong>${escapeHtml(pet.name)}</strong>
             <small>${escapeHtml(pet.breed || pet.species || '')}</small>
@@ -3192,15 +3190,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (ageEl) ageEl.textContent = pet.age;
     if (genderEl) genderEl.textContent = pet.gender;
     if (weightEl) weightEl.textContent = pet.weight;
-    if (allergyEl) allergyEl.innerHTML = `<i class="ri-alarm-warning-line"></i> Allergy: ${pet.allergy}`;
-    if (avatarEl) avatarEl.textContent = pet.avatar || "🐾";
+    if (allergyEl) allergyEl.innerHTML = `<i class="ri-alarm-warning-line"></i> Allergy: ${escapeHtml(pet.allergy)}`;
+    if (avatarEl) avatarEl.textContent = pet.avatar || "ðŸ¾";
 
     if (tbody && pet.vaccines) {
       tbody.innerHTML = pet.vaccines.map(v => `
         <tr>
-          <td><strong>${v.name}</strong><br><small>${v.batch}</small></td>
-          <td>${v.given}</td>
-          <td>${v.due}</td>
+          <td><strong>${escapeHtml(v.name)}</strong><br><small>${escapeHtml(v.batch)}</small></td>`r`n          <td>${escapeHtml(v.given)}</td>`r`n          <td>${escapeHtml(v.due)}</td>
           <td><span class="status-pill ${v.status}">${v.statusText}</span></td>
         </tr>
       `).join("");
@@ -3273,11 +3269,11 @@ document.addEventListener("DOMContentLoaded", () => {
         pet.name = document.getElementById("edit-pp-name").value.trim();
         const spec = document.getElementById("edit-pp-species").value;
         pet.species = spec;
-        if (spec === "Canine") pet.avatar = "🐕";
-        else if (spec === "Feline") pet.avatar = "🐈";
-        else if (spec === "Avian" || spec === "Bird") pet.avatar = "🦜";
-        else if (spec === "Rabbit") pet.avatar = "🐇";
-        else pet.avatar = "🐾";
+        if (spec === "Canine") pet.avatar = "ðŸ•";
+        else if (spec === "Feline") pet.avatar = "ðŸˆ";
+        else if (spec === "Avian" || spec === "Bird") pet.avatar = "ðŸ¦œ";
+        else if (spec === "Rabbit") pet.avatar = "ðŸ‡";
+        else pet.avatar = "ðŸ¾";
 
         pet.breed = document.getElementById("edit-pp-breed").value.trim();
         pet.age = document.getElementById("edit-pp-age").value.trim();
@@ -3291,7 +3287,7 @@ document.addEventListener("DOMContentLoaded", () => {
         renderPetPassport(activePetId);
       }
       if (passportEditModal) passportEditModal.classList.remove("open");
-      showToast("Profile Updated 🎉", "Pet health passport details successfully saved.", "success");
+      showToast("Profile Updated ðŸŽ‰", "Pet health passport details successfully saved.", "success");
     });
   }
 
@@ -3336,39 +3332,39 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       const allergy = document.getElementById("reg-pp-allergy").value.trim() || "None reported";
 
-      let avatar = "🐾";
+      let avatar = "ðŸ¾";
       let starterVaccines = [];
 
       if (species === "Canine") {
-        avatar = "🐕";
+        avatar = "ðŸ•";
         starterVaccines = [
-          { name: "Rabies 3-Year", batch: "Batch #RB-2026-REG", given: "Today", due: "In 3 Years", status: "green", statusText: "Valid ✓" },
-          { name: "DHPP Core 5-in-1", batch: "Distemper & Parvo", given: "Today", due: "In 1 Year", status: "green", statusText: "Valid ✓" },
-          { name: "Bordetella Oral", batch: "Kennel Cough Guard", given: "Today", due: "In 1 Year", status: "green", statusText: "Valid ✓" }
+          { name: "Rabies 3-Year", batch: "Batch #RB-2026-REG", given: "Today", due: "In 3 Years", status: "green", statusText: "Valid âœ“" },
+          { name: "DHPP Core 5-in-1", batch: "Distemper & Parvo", given: "Today", due: "In 1 Year", status: "green", statusText: "Valid âœ“" },
+          { name: "Bordetella Oral", batch: "Kennel Cough Guard", given: "Today", due: "In 1 Year", status: "green", statusText: "Valid âœ“" }
         ];
       } else if (species === "Feline") {
-        avatar = "🐈";
+        avatar = "ðŸˆ";
         starterVaccines = [
-          { name: "Feline FVRCP Core", batch: "Rhinotracheitis & Calici", given: "Today", due: "In 1 Year", status: "green", statusText: "Valid ✓" },
-          { name: "Feline Rabies", batch: "Batch #FR-2026-REG", given: "Today", due: "In 3 Years", status: "green", statusText: "Valid ✓" },
-          { name: "Revolution Plus Drops", batch: "Flea & Parasite Guard", given: "Today", due: "In 30 Days", status: "green", statusText: "Valid ✓" }
+          { name: "Feline FVRCP Core", batch: "Rhinotracheitis & Calici", given: "Today", due: "In 1 Year", status: "green", statusText: "Valid âœ“" },
+          { name: "Feline Rabies", batch: "Batch #FR-2026-REG", given: "Today", due: "In 3 Years", status: "green", statusText: "Valid âœ“" },
+          { name: "Revolution Plus Drops", batch: "Flea & Parasite Guard", given: "Today", due: "In 30 Days", status: "green", statusText: "Valid âœ“" }
         ];
       } else if (species === "Bird") {
-        avatar = "🦜";
+        avatar = "ðŸ¦œ";
         starterVaccines = [
-          { name: "Avian Polyomavirus", batch: "Batch #AP-2026", given: "Today", due: "In 1 Year", status: "green", statusText: "Valid ✓" },
-          { name: "General Wellness & Feather Check", batch: "Clinical Screen", given: "Today", due: "In 6 Months", status: "green", statusText: "Valid ✓" }
+          { name: "Avian Polyomavirus", batch: "Batch #AP-2026", given: "Today", due: "In 1 Year", status: "green", statusText: "Valid âœ“" },
+          { name: "General Wellness & Feather Check", batch: "Clinical Screen", given: "Today", due: "In 6 Months", status: "green", statusText: "Valid âœ“" }
         ];
       } else if (species === "Rabbit") {
-        avatar = "🐇";
+        avatar = "ðŸ‡";
         starterVaccines = [
-          { name: "Rabbit Haemorrhagic Disease (RHDV2)", batch: "Batch #RHD-2026", given: "Today", due: "In 1 Year", status: "green", statusText: "Valid ✓" },
-          { name: "Myxomatosis Prevention", batch: "Bio-Guard", given: "Today", due: "In 1 Year", status: "green", statusText: "Valid ✓" }
+          { name: "Rabbit Haemorrhagic Disease (RHDV2)", batch: "Batch #RHD-2026", given: "Today", due: "In 1 Year", status: "green", statusText: "Valid âœ“" },
+          { name: "Myxomatosis Prevention", batch: "Bio-Guard", given: "Today", due: "In 1 Year", status: "green", statusText: "Valid âœ“" }
         ];
       } else {
-        avatar = "🐾";
+        avatar = "ðŸ¾";
         starterVaccines = [
-          { name: "General Physical & Parasite Screen", batch: "Clinic Check", given: "Today", due: "In 1 Year", status: "green", statusText: "Valid ✓" }
+          { name: "General Physical & Parasite Screen", batch: "Clinic Check", given: "Today", due: "In 1 Year", status: "green", statusText: "Valid âœ“" }
         ];
       }
 
@@ -3378,7 +3374,7 @@ document.addEventListener("DOMContentLoaded", () => {
         species: species,
         breed: breed,
         age: age,
-        weight: `${weightVal} kg • ${color}`,
+        weight: `${weightVal} kg â€¢ ${color}`,
         weightKg: weightVal,
         gender: gender,
         microchip: microchip,
@@ -3394,7 +3390,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderPetPassport(newPetId);
       closeRegisterModal();
 
-      showToast("Pet Registered! 🎉", `Official Pet Health Passport issued for ${name}.`, "success");
+      showToast("Pet Registered! ðŸŽ‰", `Official Pet Health Passport issued for ${name}.`, "success");
     });
   }
 
@@ -3406,7 +3402,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (downloadCertBtn) {
     downloadCertBtn.addEventListener("click", () => {
-      showToast("Certificate Ready 📄", `Official IATA Travel Certificate for ${PET_DATA[activePetId].name} ready for download.`, "success");
+      showToast("Certificate Ready ðŸ“„", `Official IATA Travel Certificate for ${PET_DATA[activePetId].name} ready for download.`, "success");
       setTimeout(() => window.print(), 500);
     });
   }
@@ -3423,11 +3419,11 @@ document.addEventListener("DOMContentLoaded", () => {
             given: "Today",
             due: "In 6 Months",
             status: "green",
-            statusText: "Valid ✓"
+            statusText: "Valid âœ“"
           });
           renderPetPassport(activePetId);
           savePetPassportData();
-          showToast("Vaccine Logged 💉", `${vName} logged to official passport!`, "success");
+          showToast("Vaccine Logged ðŸ’‰", `${vName} logged to official passport!`, "success");
         }
       }
     });
@@ -3467,10 +3463,10 @@ document.addEventListener("DOMContentLoaded", () => {
     medScheduleList.innerHTML = petMeds.map(m => `
       <div class="med-dose-card ${m.taken ? "taken" : ""}">
         <div class="dose-left">
-          <div class="dose-time-pill">${m.time}</div>
+          <div class="dose-time-pill">${escapeHtml(m.time)}</div>
           <div class="dose-info">
-            <h4>${m.name} <span class="dose-category-tag">${m.category}</span></h4>
-            <p><strong>Dosage:</strong> ${m.dosage} • ${m.withFood} ${m.takenTime ? `• <em>Taken at ${m.takenTime}</em>` : ""}</p>
+            <h4>${escapeHtml(m.name)} <span class="dose-category-tag">${escapeHtml(m.category)}</span></h4>
+            <p><strong>Dosage:</strong> ${m.dosage} â€¢ ${m.withFood} ${m.takenTime ? `â€¢ <em>Taken at ${m.takenTime}</em>` : ""}</p>
           </div>
         </div>
         <div>
@@ -3493,7 +3489,7 @@ document.addEventListener("DOMContentLoaded", () => {
           found.takenTime = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
           writeStoredJSON("pet_place_meds", petMeds);
           renderMedSchedule();
-          showToast("Dose Completed! 🐾", `Great job giving ${found.name} on time!`, "success");
+          showToast("Dose Completed! ðŸ¾", `Great job giving ${found.name} on time!`, "success");
         }
       });
     });
@@ -3532,7 +3528,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderMedSchedule();
       medAddForm.reset();
       if (medAddModal) medAddModal.classList.remove("open");
-      showToast("Medication Scheduled 💊", `${name} added to daily dose reminders.`, "success");
+      showToast("Medication Scheduled ðŸ’Š", `${name} added to daily dose reminders.`, "success");
     });
   }
 
@@ -3641,22 +3637,22 @@ document.addEventListener("DOMContentLoaded", () => {
       newCard.setAttribute("data-status", type);
       newCard.innerHTML = `
         <div class="lf-card__img-box">
-          <span class="lf-badge ${type}">${type === "lost" ? "🚨 MISSING / LOST" : "🐾 FOUND & SAFE"}</span>
-          ${reward !== "Gratitude" ? `<span class="lf-reward-tag">Reward: ${reward}</span>` : ""}
-          <img src="assets/about-2.jpg" alt="${name}" />
+          <span class="lf-badge ${type}">${type === "lost" ? "ðŸš¨ MISSING / LOST" : "ðŸ¾ FOUND & SAFE"}</span>
+          ${reward !== "Gratitude" ? `<span class="lf-reward-tag">Reward: ${escapeHtml(reward)}</span>` : ""}
+          <img src="assets/about-2.jpg" alt="${escapeHtml(name)}" />
         </div>
         <div class="lf-card__body">
           <div class="lf-card__meta">
-            <h4>${name} (${species})</h4>
+            <h4>${escapeHtml(name)} (${escapeHtml(species)})</h4>
             <span class="lf-date"><i class="ri-time-line"></i> Just Now</span>
           </div>
-          <p class="lf-desc">${desc || breed}</p>
+          <p class="lf-desc">${escapeHtml(desc || breed)}</p>
           <div class="lf-info-chips">
-            <span><i class="ri-map-pin-line"></i> ${location}</span>
-            <span><i class="ri-phone-line"></i> Contact: ${phone}</span>
+            <span><i class="ri-map-pin-line"></i> ${escapeHtml(location)}</span>
+            <span><i class="ri-phone-line"></i> Contact: ${escapeHtml(phone)}</span>
           </div>
           <div class="lf-card__actions">
-            <button type="button" class="btn__outline lf-btn-flyer" data-pet-name="${name}" data-breed="${breed}" data-location="${location}" data-reward="${reward}" data-phone="${phone}" data-img="assets/about-2.jpg">
+            <button type="button" class="btn__outline lf-btn-flyer" data-pet-name="${escapeHtml(name)}" data-breed="${escapeHtml(breed)}" data-location="${escapeHtml(location)}" data-reward="${escapeHtml(reward)}" data-phone="${escapeHtml(phone)}" data-img="assets/about-2.jpg">
               <i class="ri-printer-line"></i> Print Flyer
             </button>
             <a href="tel:${phone}" class="btn__primary lf-btn-contact">
@@ -3670,7 +3666,7 @@ document.addEventListener("DOMContentLoaded", () => {
       wireFlyerButtons();
       lfReportForm.reset();
       if (lfReportModal) lfReportModal.classList.remove("open");
-      showToast("PawAlert Broadcasted 📢", `Alert for ${name} has been shared across our community bulletin.`, "success");
+      showToast("PawAlert Broadcasted ðŸ“¢", `Alert for ${name} has been shared across our community bulletin.`, "success");
     });
   }
 
