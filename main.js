@@ -61,7 +61,8 @@ document.addEventListener("DOMContentLoaded", () => {
     toast.innerHTML = `
       <i class="toast-icon ${iconClass}"></i>
       <div class="toast__content">
-        <h5>${escapeHtml(title)}</h5>`r`n        <p>${escapeHtml(message)}</p>
+        <h5>${escapeHtml(title)}</h5>
+        <p>${escapeHtml(message)}</p>
       </div>
     `;
 
@@ -2086,7 +2087,8 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="tracking-detail-box">
             <h5><i class="ri-map-pin-user-line"></i> Destination</h5>
             <p>${escapeHtml(order.customer)}</p>
-            <p style="font-size: 0.82rem; color: var(--text-muted); font-weight: 500; margin-top: 0.25rem;">`r`n              ${escapeHtml(order.address)}
+            <p style="font-size: 0.82rem; color: var(--text-muted); font-weight: 500; margin-top: 0.25rem;">
+              ${escapeHtml(order.address)}
             </p>
           </div>
         </div>
@@ -3196,7 +3198,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (tbody && pet.vaccines) {
       tbody.innerHTML = pet.vaccines.map(v => `
         <tr>
-          <td><strong>${escapeHtml(v.name)}</strong><br><small>${escapeHtml(v.batch)}</small></td>`r`n          <td>${escapeHtml(v.given)}</td>`r`n          <td>${escapeHtml(v.due)}</td>
+          <td><strong>${escapeHtml(v.name)}</strong><br><small>${escapeHtml(v.batch)}</small></td>
+          <td>${escapeHtml(v.given)}</td>
+          <td>${escapeHtml(v.due)}</td>
           <td><span class="status-pill ${v.status}">${v.statusText}</span></td>
         </tr>
       `).join("");
