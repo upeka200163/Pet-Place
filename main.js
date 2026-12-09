@@ -201,16 +201,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const navItems = document.querySelectorAll(".nav__links a");
   const sections = document.querySelectorAll("header[id], section[id], footer[id]");
 
+  const navBackdrop = document.getElementById("nav-backdrop");
+  function setMobileNavState(isOpen) {
+    if (!navLinks) return;
+    navLinks.classList.toggle("open", isOpen);
+    navLinks.classList.toggle("active", isOpen);
+    if (navBackdrop) navBackdrop.classList.toggle("active", isOpen);
+    document.body.style.overflow = isOpen ? "hidden" : "";
+  }
+
   if (menuBtn && navLinks) {
     menuBtn.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
+      setMobileNavState(!navLinks.classList.contains("open"));
     });
-
-    // Close mobile menu on link click
+    if (navBackdrop) {
+      navBackdrop.addEventListener("click", () => setMobileNavState(false));
+    }
     navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-      });
+      link.addEventListener("click", () => setMobileNavState(false));
     });
   }
 
@@ -845,7 +853,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Set default date to tomorrow
     const bookingDateInput = document.getElementById("booking-date");
-    if (bookingDateInput && !bookingDateInput.value) {
+    if (bookingDateInput) { bookingDateInput.min = new Date().toISOString().split("T")[0]; } if (bookingDateInput && !bookingDateInput.value) {
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
       bookingDateInput.value = tomorrow.toISOString().split("T")[0];
@@ -952,6 +960,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!ownerName || !ownerPhone || !ownerEmail) {
         showToast("Missing Information", "Please fill in your contact information.", "error");
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ownerEmail)) {
+        showToast("Invalid Email", "Please enter a valid email address.", "error");
+        return;
+      }
+      if (ownerPhone.replace(/\D/g, "").length < 7) {
+        showToast("Invalid Phone", "Please enter a valid phone number with at least 7 digits.", "error");
         return;
       }
 
